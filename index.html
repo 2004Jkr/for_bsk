@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>送给你我的真心话</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        user-select: none;
+    }
+
+    body {
+        overflow: hidden;
+        background: #d7dde8;
+        width: 100vw;
+        height: 100vh;
+        font-family: "Microsoft YaHei", sans-serif;
+        position: relative;
+    }
+
+    /* 模拟桌面小窗口 */
+    .popup-window {
+        position: absolute;
+        width: 250px;
+        height: 60px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+        border: 1px solid rgba(255,255,255,0.4);
+        animation: popIn 0.15s ease-out;
+        z-index: 999;
+    }
+
+    /* 顶部标题栏 */
+    .window-header {
+        height: 22px;
+        background: rgba(40,40,50,0.95);
+        display: flex;
+        align-items: center;
+        padding-left: 10px;
+        gap: 6px;
+    }
+
+    .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+    }
+
+    .red { background: #ff5f57; }
+    .yellow { background: #febc2e; }
+    .green { background: #28c840; }
+
+    /* 内容区域 */
+    .window-content {
+        height: calc(100% - 22px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 16px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    @keyframes popIn {
+        from {
+            transform: scale(0.6);
+            opacity: 0;
+        }
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .tip {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0,0,0,0.65);
+        color: white;
+        padding: 10px 18px;
+        border-radius: 20px;
+        font-size: 14px;
+        z-index: 99999;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="tip">
+    按 空格键 关闭全部弹窗
+</div>
+
+<script>
+    // ===== 参数 =====
+    const WINDOW_WIDTH = 250;
+    const WINDOW_HEIGHT = 60;
+    const NUM_WINDOWS = 120;
+    const POP_DELAY = 80; // 毫秒
+
+    // ===== 祝福语 =====
+    const TIPS = [
+        '终会再见',
+        '我会想你的',
+        '我爱你，一直',
+        '身体健康',
+        '谢谢你出现在我生命中',
+        '今天开心吗',
+        '我会一直陪你',
+        '爱有神奇的力量',
+        '好好吃饭了吗',
+        '记得想我',
+        '每次见面都要顺利呀',
+        '不许离开（阴暗中）',
+        '我遇见你，于是幸福具象化',
+        '早点休息，别生病',
+        '一直去有你的线下吧♪(´▽｀)',
+        '如果要流泪，我许愿是幸福的眼泪'
+    ];
+
+    // ===== 背景颜色 =====
+    const BG_COLORS = [
+        'lightpink',
+        'skyblue',
+        'lightgreen',
+        'lavender',
+        'lightyellow',
+        'plum',
+        'coral',
+        'bisque',
+        'aquamarine',
+        'mistyrose',
+        'honeydew',
+        'lavenderblush',
+        'oldlace'
+    ];
+
+    let stopped = false;
+    const windowsList = [];
+
+    // 创建一个弹窗
+    function createWindow() {
+
+        if (stopped) return;
+
+        const popup = document.createElement('div');
+        popup.className = 'popup-window';
+
+        // 随机位置
+        const maxX = window.innerWidth - WINDOW_WIDTH;
+        const maxY = window.innerHeight - WINDOW_HEIGHT;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        popup.style.left = `${x}px`;
+        popup.style.top = `${y}px`;
+
+        // 随机颜色
+        const bgColor =
+            BG_COLORS[
+                Math.floor(Math.random() * BG_COLORS.length)
+            ];
+
+        // 随机文案
+        const tip =
+            TIPS[
+                Math.floor(Math.random() * TIPS.length)
+            ];
+
+        popup.innerHTML = `
+            <div class="window-header">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+            </div>
+
+            <div class="window-content"
+                 style="background:${bgColor}">
+                ${tip}
+            </div>
+        `;
+
+        document.body.appendChild(popup);
+        windowsList.push(popup);
+    }
+
+    // 开始疯狂弹窗
+    async function startPopups() {
+
+        for (let i = 0; i < NUM_WINDOWS; i++) {
+
+            if (stopped) break;
+
+            createWindow();
+
+            await new Promise(resolve =>
+                setTimeout(resolve, POP_DELAY)
+            );
+        }
+    }
+
+    // 空格关闭
+    document.addEventListener('keydown', (e) => {
+
+        if (e.code === 'Space') {
+
+            stopped = true;
+
+            windowsList.forEach(windowEl => {
+                windowEl.remove();
+            });
+
+            alert('巴斯ke永远幸福');
+        }
+    });
+
+    startPopups();
+</script>
+
+</body>
+</html>
